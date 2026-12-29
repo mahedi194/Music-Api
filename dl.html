@@ -1,0 +1,552 @@
+<!-- Create By https://t.me/TechMethod -->
+<!-- Telegram: @TribhujBhai -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Downloader check — HS Music</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5efc'/%3E%3Cstop offset='1' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#fbfbfd; --card:#fff; --line:#e9eaf3; --ink:#12141c; --muted:#767e96; --muted-2:#9aa2b8;
+    --brand:#6d5efc; --teal:#12b3a6; --grad:linear-gradient(135deg,#6d5efc,#7c6cff 45%,#12b3a6 130%);
+    --r:20px; --shadow:0 12px 34px rgba(20,22,40,.07), 0 2px 8px rgba(20,22,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 20px 70px}
+  .brand h1{font-size:19px;margin:0}
+  .brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+  nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{font-size:13px;font-weight:600;color:#5b6280;background:#fff;border:1px solid var(--line);
+    padding:8px 13px;border-radius:999px;text-decoration:none}
+  nav a.on{background:var(--grad);color:#fff;border-color:transparent}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;
+    box-shadow:var(--shadow);margin-bottom:18px}
+  h2{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}
+  p.sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  .box{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=url]{flex:1 1 380px;min-width:240px;border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;font-size:14px;background:#fafbff;outline:none}
+  input[type=url]:focus{border-color:#c9c2ff;box-shadow:0 0 0 4px rgba(109,94,252,.1)}
+  .btn{border:0;border-radius:13px;padding:12px 20px;font-size:13.5px;font-weight:700;cursor:pointer;
+    background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(109,94,252,.22)}
+  .btn.ghost{background:#fff;color:#3f4560;border:1px solid var(--line);box-shadow:none}
+  .btn.sm{padding:8px 13px;font-size:12.5px;border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted-2)}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;background:#f6f7fc;border:1px solid #e8eaf4;color:#5b6280}
+  .pill.ok{color:#0c8a7f;background:#eafaf7;border-color:#c8efe9}
+  .pill.bad{color:#c02b52;background:#fff0f4;border-color:#ffd3de}
+  .pill.warn{color:#b45a1b;background:#fff5ec;border-color:#ffe0c4}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#4a5169;word-break:break-all}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+  .boxed{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fcfcff}
+  .boxed b{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .track{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;
+    padding:11px 13px;margin-top:9px;background:#fff;flex-wrap:wrap}
+  .track img,.ph{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f1f2f8;
+    display:grid;place-items:center;color:#c3c7d8;flex:0 0 auto}
+  .track .t{font-weight:700;font-size:13.5px}
+  .track .a{color:var(--muted);font-size:12px}
+  .track .sp{flex:1}
+  .notice{padding:13px 15px;border-radius:13px;font-size:13.5px;background:#fff8ec;border:1px solid #ffe6c2;color:#7a5314;margin-top:12px}
+  .notice.ok{background:#eefbf8;border-color:#c9f0e9;color:#0b6f66}
+  .notice.bad{background:#fff2f5;border-color:#ffd3de;color:#a8234a}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#12141c;color:#fff;
+    padding:12px 18px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:#c02b52}
+  .skel{height:56px;border-radius:12px;background:linear-gradient(90deg,#f3f4fa,#eceefb,#f3f4fa);
+    background-size:200% 100%;animation:sh 1.2s infinite;margin-top:10px}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  footer{margin-top:28px;text-align:center;color:var(--muted-2);font-size:12px}
+
+  @media (max-width:760px){
+    .brand h1{font-size:15px;white-space:nowrap}
+    header nav,.nav{flex:1 1 100% !important;order:3;display:flex !important;flex-wrap:nowrap !important;
+      gap:7px;overflow-x:auto;margin-left:0 !important;padding:2px 0 4px;scrollbar-width:none}
+    header nav::-webkit-scrollbar{display:none}
+    header nav a,.nav a{flex:0 0 auto;font-size:12px;padding:7px 12px}
+  }
+  @media (max-width:760px){
+    header nav,.nav{flex:0 1 auto;overflow-x:auto;gap:6px;padding:0;margin-left:0 !important}
+    header nav a,.nav a{flex:0 0 auto;font-size:11.5px;padding:6px 10px}
+    header nav::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none}
+  }
+</style>
+
+<style id="hs-appnav">
+  @media (max-width:760px){
+  }
+
+  header nav,.nav{margin-left:0 !important}
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:-.4px;margin:0;color:var(--ink,#12141c)}
+  @media (max-width:760px){
+    header nav{flex:1 1 100%;order:3;display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+    header nav a{flex:0 0 auto;font-size:12px;padding:7px 12px}
+  }
+
+  @media (max-width:760px){
+    body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
+    .wrap{max-width:100% !important;padding-left:14px !important;padding-right:14px !important}
+    input,select,textarea{font-size:16px !important}
+    table{font-size:12.5px !important}
+    .card{border-radius:16px !important}
+  }
+  .appnav2{display:none}
+  @media (max-width:760px){
+    .appnav2{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:14px;right:14px;z-index:60;
+      bottom:calc(14px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.94);backdrop-filter:blur(24px) saturate(1.6);
+      border:1px solid rgba(18,20,28,.07);border-radius:24px;padding:7px 6px;
+      box-shadow:0 18px 40px -22px rgba(18,20,28,.45), 0 2px 8px rgba(18,20,28,.05)}
+    .appnav2 a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;
+      color:#767e96;font-size:10.5px;font-weight:700;padding:6px 0;border-radius:16px}
+    .appnav2 a.on{color:#6d5efc;background:#f4f1ff}
+    .appnav2 svg{width:21px;height:21px}
+  }
+</style>
+<style id="hs-shell">
+:root{--hs-bg:#fbfbfd;--hs-ink:#1c2033;--hs-muted:#6b7189;--hs-line:#e9eaf3;--hs-accent:#5b6cff;
+  --hs-soft:#eceeff;--hs-shadow:0 10px 30px -12px rgba(60,70,140,.22)}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;color:var(--hs-ink);
+  background:#fbfbfd !important;
+  background-image:radial-gradient(60rem 30rem at 85% -10%,#eceeff 0,transparent 60%),
+    radial-gradient(50rem 28rem at -10% 0%,#dff6ec 0,transparent 55%) !important;
+  background-attachment:scroll !important;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom)) !important}
+.wrap{--hs-pad:20px;padding:0 var(--hs-pad) 26px !important;max-width:1000px !important;margin:0 auto}
+a{color:var(--hs-accent)}
+
+.hs-hdr{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+  margin:0 calc(-1 * var(--hs-pad)) 6px;padding:10px var(--hs-pad);
+  background:rgba(251,251,253,.92);backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.hs-hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;opacity:0;transition:opacity .25s;
+  background:linear-gradient(90deg,rgba(28,32,51,.08),rgba(28,32,51,.02))}
+body.scrolled .hs-hdr::after{opacity:1}
+body.scrolled .hs-hdr{box-shadow:0 8px 24px -22px rgba(30,35,80,.5)}
+.hs-brand{display:flex;align-items:center;margin-right:auto;line-height:0;flex:0 1 auto;min-width:0}
+.hs-brand img{height:46px;width:auto;max-width:100%;display:block;pointer-events:none;
+  user-select:none;-webkit-user-drag:none}
+
+.hs-hero{padding:22px 0 10px}
+.hs-hero h1{font-size:clamp(26px,4.2vw,36px);font-weight:800;letter-spacing:-1px;line-height:1.12;
+  margin:0;color:var(--hs-ink)}
+.hs-sub{margin-top:8px;color:var(--hs-muted);font-size:14.5px;font-weight:500;line-height:1.55;max-width:620px}
+
+.hs-foot{margin:44px 0 0;padding:26px 0 10px;border-top:1px solid rgba(28,32,51,.07);
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hs-fbrand{display:flex;align-items:center;line-height:0;text-decoration:none}
+.hs-fbrand img{height:30px;width:auto;display:block}
+.hs-flinks{display:flex;flex-wrap:wrap;gap:6px}
+.hs-flinks a{text-decoration:none;color:#565d79;font-size:12.5px;font-weight:700;padding:6px 12px;
+  border-radius:999px;border:1px solid transparent;transition:.15s}
+.hs-flinks a:hover{color:var(--hs-accent);border-color:#d9ddff;background:#f7f8ff}
+.hs-fnote{margin-left:auto;color:#8d93ad;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.hs-fnote i{width:6px;height:6px;border-radius:999px;background:#7fdcae;display:inline-block;
+  box-shadow:0 0 0 3px rgba(127,220,174,.22);font-style:normal}
+
+.card,.hero,.panel{background:#fff;border-color:var(--hs-line) !important;
+  box-shadow:0 10px 30px -18px rgba(60,70,140,.22) !important}
+
+@media (max-width:640px){
+  .wrap{--hs-pad:14px}
+  .hs-hdr{gap:8px;padding:8px 14px;margin:0 calc(-1 * var(--hs-pad,14px)) 4px}
+  .hs-brand img{height:34px}
+  .hs-hero{padding:16px 0 6px}
+  .hs-foot{flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px;padding-bottom:14px}
+  .hs-flinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .hs-flinks a{text-align:center;border-color:var(--hs-line);background:#fff;padding:8px 6px}
+  .hs-fnote{margin-left:0}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
+}
+@media (min-width:641px) and (max-width:1120px){
+}
+@media (max-width:400px){
+  .hs-brand img{height:28px}
+}
+@media (max-width:329px){
+  .hs-brand img{height:26px}
+}
+
+@media (min-height:760px){
+  body{display:flex;flex-direction:column;min-height:100vh}
+  .wrap{flex:1 1 auto;display:flex;flex-direction:column}
+  .hs-foot{margin-top:auto}
+}
+#out:empty{display:none}
+
+.hs-hero + *{margin-top:14px}
+.stats,.cards,.range{margin-bottom:22px}
+.sec h2,.panel h2,.card h2{letter-spacing:-.4px;font-weight:800;color:var(--hs-ink)}
+
+.hs-hdr{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:58px}
+.hs-brand{margin-right:auto;flex:none}
+.hs-brand img{height:46px;width:auto;max-width:100%}
+.hs-nav{display:none !important}
+@media (max-width:640px){
+  .hs-hdr{min-height:54px;padding:8px 14px}
+  .hs-brand img{height:36px}
+}
+@media (max-width:400px){
+  .hs-hdr{min-height:50px}
+  .hs-brand img{height:32px}
+}
+
+body{padding-top:0 !important}
+.wrap{padding-top:0 !important}
+.hs-hdr{top:0}
+
+body{padding-left:0 !important;padding-right:0 !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hs-hdr">
+  <a class="hs-brand" href="/" aria-label="HS Music home" draggable="false"><img src="/logo-lockup.png" alt="HS Music" draggable="false"></a>
+</header>
+  <section class="hs-hero">
+    <h1>Downloader check</h1>
+    <p class="hs-sub">Verify a link end to end — status, size and file signature.</p>
+  </section>
+
+  <section class="card">
+    <h2>Does this link really download?</h2>
+    <p class="sub">Hs Music fetches the link from the server itself and reports what came back: HTTP status,
+      bytes received, file signature (MP3 / FLAC / MP4 / WEBM) and a plain verdict.</p>
+    <div class="box">
+      <input id="url" type="url" placeholder="Paste a video or audio link to test" spellcheck="false" />
+      <button class="btn" id="go">Check download</button>
+    </div>
+    <div class="box" style="margin-top:10px">
+      <button class="btn ghost sm" data-sample="https://youtu.be/DxEkSmqTOtc">Test the YouTube link</button>
+      <button class="btn ghost sm" data-sample="https://archive.org/download/bollywood-mpk-1989-mere-rang-mein-rangne-waali_202301/Jo%20Tu%20Na%20Mila(PagalWorld.com.se).mp3">Test a direct MP3</button>
+    </div>
+    <div id="checkOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>No download? Take the official-audio route</h2>
+    <p class="sub">When a platform blocks direct downloads, Hs Music finds the same song on full-length
+      catalogues — these links are real audio files that download and store fine.</p>
+    <div class="box">
+      <input id="song" type="text" placeholder="Song name, e.g. Alfaaz Alan Walker" spellcheck="false"
+             style="flex:1 1 380px;min-width:240px;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14px;background:#fafbff;outline:none" />
+      <button class="btn" id="findSong">Find audio</button>
+    </div>
+    <div id="songOut"></div>
+  </section>
+
+  <section class="card" id="engineCard">
+    <h2>Download engine</h2>
+    <p class="sub">Everything runs inside the Worker itself — no helper process, no extra service, nothing to install.
+      Here is exactly what it can deliver and where the line is:</p>
+    <div id="engineOut"><div class="skel"></div></div>
+  </section>
+
+  <input id="file2" type="file" accept="audio/*,video/*" hidden />
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let tTimer;
+function toast(msg, bad) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (bad ? " err" : "");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => {
+    t.className = "toast";
+  }, 3600);
+}
+const esc = (s) =>
+  String(s == null ? "" : s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+async function getJSON(u, o) {
+  const r = await fetch(u, o);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || d.error || "Failed (" + r.status + ")");
+  return d;
+}
+
+async function check() {
+  const url = $("url").value.trim();
+  if (!url) return toast("Paste a link first", true);
+  $("go").disabled = true;
+  $("go").textContent = "Checking…";
+  $("checkOut").innerHTML = '<div class="skel"></div>';
+  try {
+    const d = await getJSON("/api/dl/check?url=" + encodeURIComponent(url));
+    const okCls = d.ok && d.media ? "ok" : d.ok ? "warn" : "bad";
+    $("checkOut").innerHTML = `
+      <div class="notice ${d.ok && d.media ? "ok" : d.ok ? "" : "bad"}">
+        <b>${esc(d.verdict)}</b>
+      </div>
+      <div class="grid2">
+        <div class="boxed"><b>HTTP status</b>${esc(d.status || "—")} ${d.ok ? '<span class="pill ok">reachable</span>' : '<span class="pill bad">blocked</span>'}</div>
+        <div class="boxed"><b>Content type</b>${esc(d.content_type || "—")}</div>
+        <div class="boxed"><b>Bytes received in test</b>${d.downloaded_bytes ? (d.downloaded_bytes / 1024).toFixed(0) + " KB" : "0 KB"}</div>
+        <div class="boxed"><b>Total size</b>${esc(d.size_human || "unknown")}</div>
+        <div class="boxed"><b>File signature</b>${esc(d.container || "0x" + (d.magic_hex || "—"))}</div>
+        <div class="boxed"><b>Checked in</b>${esc(d.checked_ms)} ms</div>
+      </div>
+      <div class="boxed" style="margin-top:12px"><b>Link</b><span class="mono">${esc(d.url)}</span></div>
+      ${
+        d.media
+          ? `<div class="box"><button class="btn sm" data-act="dl" data-url="${esc(url)}">⬇ Download it now</button>
+        <button class="btn sm ghost" data-act="store" data-url="${esc(url)}">⇪ Store on the edge</button></div>`
+          : ""
+      }
+      ${
+        /youtu/.test(url)
+          ? `<div class="box" style="margin-top:10px">
+        <button class="btn sm" data-act="song" data-q="Alfaaz Alan Walker Relight">🎵 Get the official audio instead</button>
+        <button class="btn sm ghost" data-act="embed" data-url="${esc(url)}">▶ Play it here</button>
+        <button class="btn sm ghost" data-act="upload">⇪ Upload the file I have</button>
+      </div>`
+          : ""
+      }
+    `;
+    $("checkOut").className = okCls;
+  } catch (err) {
+    $("checkOut").innerHTML = `<div class="notice bad">${esc(err.message)}</div>`;
+    toast(err.message, true);
+  } finally {
+    $("go").disabled = false;
+    $("go").textContent = "Check download";
+  }
+}
+
+$("checkOut").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const url = b.dataset.url;
+  if (b.dataset.act === "embed") {
+    const id = (b.dataset.url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/) ||
+      [])[1];
+    if (!id) return toast("Could not read the video id", true);
+    $("checkOut").insertAdjacentHTML(
+      "beforeend",
+      `
+      <div class="iframe-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" allowfullscreen
+        allow="autoplay; encrypted-media; picture-in-picture"></iframe></div>`,
+    );
+    return;
+  }
+  if (b.dataset.act === "upload") {
+    $("file2").click();
+    return;
+  }
+  if (b.dataset.act === "song") {
+    $("song").value = b.dataset.q || "";
+    return findSong();
+  }
+  if (b.dataset.act === "dl") {
+    toast("Download starting…");
+    location.href =
+      "/api/link/download?url=" +
+      encodeURIComponent(url) +
+      "&name=" +
+      encodeURIComponent("download");
+    return;
+  }
+  toast("Storing on the edge…");
+  try {
+    const d = await getJSON("/api/store/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ src: url, title: "Stored file", artist: "Link" }),
+    });
+    toast(`Stored · ${(d.size / 1048576).toFixed(1)} MB`);
+    $("checkOut").insertAdjacentHTML(
+      "beforeend",
+      `<audio controls src="${esc(d.play_url)}" style="width:100%;margin-top:12px"></audio>`,
+    );
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+async function findSong() {
+  const q = $("song").value.trim();
+  if (!q) return toast("Type a song name", true);
+  $("findSong").disabled = true;
+  $("findSong").textContent = "Searching…";
+  $("songOut").innerHTML = '<div class="skel"></div><div class="skel"></div>';
+  try {
+    const d = await getJSON("/api/dl/song?q=" + encodeURIComponent(q) + "&limit=8");
+    if (!d.count) {
+      $("songOut").innerHTML = '<div class="notice">No audio match found for that name.</div>';
+      return;
+    }
+    $("songOut").innerHTML = `
+      <div class="notice ok">${d.playable} full-length and ${d.count - d.playable} preview versions found.</div>
+      ${d.items
+        .map(
+          (t) => `
+        <div class="track">
+          ${t.image ? `<img src="${esc(t.image)}" alt="">` : '<div class="ph">♪</div>'}
+          <div>
+            <div class="t">${esc(t.title)}</div>
+            <div class="a">${esc(t.artist || "")} · ${esc(t.duration_human || "")} · ${esc(t.provider)}${t.preview_only ? " · 30 s preview" : " · full track"}</div>
+          </div>
+          <div class="sp"></div>
+          <audio controls preload="none" src="${esc(t.play_url)}" style="height:34px;max-width:280px"></audio>
+          <a class="btn sm" href="/api/search/download?src=${encodeURIComponent(t.download_url || "")}&name=${encodeURIComponent(t.title + " - " + (t.artist || ""))}">⬇ Download</a>
+          <button class="btn sm ghost" data-store-url="${esc(t.download_url || "")}" data-title="${esc(t.title)}" data-artist="${esc(t.artist || "")}">⇪ Store</button>
+        </div>`,
+        )
+        .join("")}
+    `;
+  } catch (err) {
+    $("songOut").innerHTML = `<div class="notice bad">${esc(err.message)}</div>`;
+  } finally {
+    $("findSong").disabled = false;
+    $("findSong").textContent = "Find audio";
+  }
+}
+
+$("songOut").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-store-url]");
+  if (!b) return;
+  const url = b.dataset.storeUrl;
+  if (!url) return toast("No file for this item", true);
+  const old = b.textContent;
+  b.disabled = true;
+  b.textContent = "Storing…";
+  try {
+    const d = await getJSON("/api/store/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        src: url,
+        title: b.dataset.title,
+        artist: b.dataset.artist,
+        provider: "link",
+      }),
+    });
+    b.textContent = "✓ Stored";
+    toast("Saved to the edge — plays with no limit");
+    $("songOut").insertAdjacentHTML(
+      "beforeend",
+      `<audio controls src="${esc(d.play_url)}" style="width:100%;margin-top:12px"></audio>`,
+    );
+  } catch (err) {
+    b.textContent = old;
+    b.disabled = false;
+    toast(err.message, true);
+  }
+});
+
+$("go").onclick = check;
+$("url").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") check();
+});
+$("findSong").onclick = findSong;
+$("song").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") findSong();
+});
+document.querySelectorAll("[data-sample]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      $("url").value = b.dataset.sample;
+      check();
+    }),
+);
+
+async function engineStatus() {
+  try {
+    const d = await getJSON("/api/yt/sources");
+    $("engineOut").innerHTML = `
+      <div class="notice ok"><b>Engine: inside the Worker</b> · all downloads, checks and storage run in
+        one place. Nothing outside is required.</div>
+      <div class="grid2" style="margin-top:12px">
+        ${d.in_worker_pipeline.map((p) => `<div class="boxed"><b>Endpoint</b><span class="mono">${esc(p)}</span></div>`).join("")}
+      </div>
+      <div class="notice" style="margin-top:12px">
+        <b>YouTube: ${esc(d.youtube.status)}</b><br>${esc(d.youtube.detail)}
+      </div>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;font-weight:700;color:#5b6280;font-size:13px">What still works for a YouTube link</summary>
+        <ul style="margin:8px 0 0 18px;font-size:13px;color:#4a5169">
+          ${d.youtube.what_works.map((t) => `<li>${esc(t)}</li>`).join("")}
+        </ul>
+      </details>
+      <div class="boxed" style="margin-top:10px"><b>Upload limit</b>${esc(d.upload_limit_mb)} MB per file</div>`;
+  } catch (err) {
+    $("engineOut").innerHTML = `<div class="notice bad">${esc(err.message)}</div>`;
+  }
+}
+
+const pre = new URLSearchParams(location.search);
+engineStatus();
+if (pre.get("url")) {
+  $("url").value = pre.get("url");
+  check();
+}
+if (pre.get("q")) {
+  $("song").value = pre.get("q");
+  findSong();
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
+
+  <footer class="hs-foot">
+    <a class="hs-fbrand" href="/" aria-label="HS Music home"><img src="/logo-lockup.png" alt="HS Music" draggable="false"></a>
+    <nav class="hs-flinks" aria-label="Footer">
+    <a href="/">Search</a>    <a href="/library">Library</a>    <a href="/tracking">Analytics</a>    <a href="/link">Link</a>    <a href="/dl">Check</a>    <a href="/docs">API</a>
+    </nav>
+    <div class="hs-fnote"><i></i>All catalogues online · © 2026 HS Music</div>
+  </footer>
+</div>
+<nav class="appnav2" aria-label="Main">
+  <a href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    Search
+  </a>
+  <a href="/library">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5v14M9 5v14M14 5l6 14"/></svg>
+    Library
+  </a>
+  <a href="/link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+    Link
+  </a>
+  <a href="/tracking">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
+    Stats
+  </a>
+  <a href="/dl" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l4-4m-4 4l-4-4"/><path d="M5 19h14"/></svg>
+    Check
+  </a>
+</nav>
+
+<script>
+addEventListener(
+  "scroll",
+  function () {
+    document.body.classList.toggle("scrolled", scrollY > 8);
+  },
+  { passive: true },
+);
+</script>
+</body>
+</html>
+<!-- Create By https://t.me/TechMethod -->
+<!-- Telegram: @TribhujBhai -->

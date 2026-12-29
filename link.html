@@ -1,0 +1,663 @@
+<!-- Create By https://t.me/TechMethod -->
+<!-- Telegram: @TribhujBhai -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Link downloader — HS Music</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5efc'/%3E%3Cstop offset='1' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#fbfbfd; --card:#fff; --line:#e9eaf3; --ink:#12141c; --muted:#767e96; --muted-2:#9aa2b8;
+    --brand:#6d5efc; --teal:#12b3a6; --rose:#f2658b;
+    --grad:linear-gradient(135deg,#6d5efc,#7c6cff 45%,#12b3a6 130%);
+    --r:20px; --shadow:0 12px 34px rgba(20,22,40,.07), 0 2px 8px rgba(20,22,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 20px 70px}
+  .brand h1{font-size:19px;margin:0;letter-spacing:-.2px}
+  .brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+  nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{font-size:13px;font-weight:600;color:#5b6280;background:#fff;border:1px solid var(--line);
+    padding:8px 13px;border-radius:999px}
+  nav a:hover{border-color:#d7d2ff;color:var(--brand)}
+  nav a.on{background:var(--grad);color:#fff;border-color:transparent}
+
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+  .hero h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}
+  .hero p.sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  .box{display:flex;gap:10px;flex-wrap:wrap}
+  .box input[type=url]{flex:1 1 380px;min-width:240px;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;font-size:14.5px;background:#fafbff;color:var(--ink);outline:none}
+  .box input[type=url]:focus{border-color:#c9c2ff;box-shadow:0 0 0 4px rgba(109,94,252,.1)}
+  .btn{border:0;border-radius:14px;padding:14px 22px;font-size:14px;font-weight:700;cursor:pointer;
+    background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(109,94,252,.25)}
+  .btn:disabled{opacity:.6;cursor:progress}
+  .btn.ghost{background:#fff;color:#3f4560;border:1px solid var(--line);box-shadow:none}
+  .btn.sm{padding:9px 14px;font-size:12.5px;border-radius:11px}
+  .hint{margin-top:10px;font-size:12px;color:var(--muted-2)}
+  .hint b{color:var(--muted)}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{font-size:12px;font-weight:600;color:#5b6280;background:#f7f8fd;border:1px solid #e8eaf4;
+    padding:7px 12px;border-radius:999px;cursor:pointer}
+  .chip:hover{background:#f0edff;border-color:#d7d2ff;color:var(--brand)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;
+    box-shadow:var(--shadow);margin-top:18px}
+  .card[hidden]{display:none}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .thumb{width:190px;height:107px;border-radius:12px;overflow:hidden;background:#f1f2f8;flex:0 0 auto;
+    display:grid;place-items:center;color:#c3c7d8;font-size:26px}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .meta{flex:1 1 320px;min-width:240px}
+  .meta h3{margin:0 0 4px;font-size:17px;letter-spacing:-.2px;word-break:break-word}
+  .meta .who{color:var(--muted);font-size:13px}
+  .kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pill{font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#5b6280;
+    background:#f6f7fc;border:1px solid #e8eaf4;padding:5px 10px;border-radius:999px}
+  .pill.ok{color:#0c8a7f;background:#eafaf7;border-color:#c8efe9}
+  .pill.warn{color:#b45a1b;background:#fff5ec;border-color:#ffe0c4}
+  .pill.bad{color:#c02b52;background:#fff0f4;border-color:#ffd3de}
+  .notice{margin-top:14px;padding:13px 15px;border-radius:13px;font-size:13.5px;
+    background:#fff8ec;border:1px solid #ffe6c2;color:#7a5314}
+  .notice.ok{background:#eefbf8;border-color:#c9f0e8;color:#0b6f66}
+  .formats{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .fmt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;background:#fff;flex-wrap:wrap}
+  .fmt.sel{border-color:#c9c2ff;background:#faf9ff;box-shadow:0 0 0 4px rgba(109,94,252,.07)}
+  .fmt .lab{font-weight:700;font-size:13.5px}
+  .fmt .note{color:var(--muted-2);font-size:12px}
+  .fmt .sp{flex:1}
+  .iframe-wrap{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;
+    aspect-ratio:16/9}
+  .iframe-wrap iframe{width:100%;height:100%;border:0;display:block}
+  details{margin-top:12px;font-size:13px;color:var(--muted)}
+  details summary{cursor:pointer;font-weight:600;color:#5b6280}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .step b{display:block;font-size:13px;margin-bottom:3px}
+  .step span{font-size:12.5px;color:var(--muted)}
+  .num{width:22px;height:22px;border-radius:50%;background:#f0edff;color:var(--brand);font-size:11px;
+    font-weight:800;display:grid;place-items:center;margin-bottom:8px}
+  .drop{margin-top:16px;border:2px dashed #dcdff0;border-radius:16px;padding:26px;text-align:center;
+    color:var(--muted);font-size:13.5px;background:#fcfcff;cursor:pointer}
+  .drop.hot{border-color:#b9aeff;background:#f8f6ff;color:var(--brand)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#12141c;color:#fff;
+    padding:12px 18px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:#c02b52}
+  footer{margin-top:34px;text-align:center;color:var(--muted-2);font-size:12px}
+  .skel{height:104px;border-radius:14px;background:linear-gradient(90deg,#f3f4fa,#eceefb,#f3f4fa);
+    background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  @media (max-width:760px){
+    .brand h1{font-size:15px;white-space:nowrap}
+    header nav,.nav{flex:1 1 100% !important;order:3;display:flex !important;flex-wrap:nowrap !important;
+      gap:7px;overflow-x:auto;margin-left:0 !important;padding:2px 0 4px;scrollbar-width:none}
+    header nav::-webkit-scrollbar{display:none}
+    header nav a,.nav a{flex:0 0 auto;font-size:12px;padding:7px 12px}
+  }
+  @media (max-width:760px){
+    header nav,.nav{flex:0 1 auto;overflow-x:auto;gap:6px;padding:0;margin-left:0 !important}
+    header nav a,.nav a{flex:0 0 auto;font-size:11.5px;padding:6px 10px}
+    header nav::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none}
+  }
+</style>
+
+<style id="hs-appnav">
+  @media (max-width:760px){
+  }
+
+  header nav,.nav{margin-left:0 !important}
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:-.4px;margin:0;color:var(--ink,#12141c)}
+  @media (max-width:760px){
+    header nav{flex:1 1 100%;order:3;display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+    header nav a{flex:0 0 auto;font-size:12px;padding:7px 12px}
+  }
+
+  @media (max-width:760px){
+    body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
+    .wrap{max-width:100% !important;padding-left:14px !important;padding-right:14px !important}
+    input,select,textarea{font-size:16px !important}
+    table{font-size:12.5px !important}
+    .card{border-radius:16px !important}
+  }
+  .appnav2{display:none}
+  @media (max-width:760px){
+    .appnav2{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:14px;right:14px;z-index:60;
+      bottom:calc(14px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.94);backdrop-filter:blur(24px) saturate(1.6);
+      border:1px solid rgba(18,20,28,.07);border-radius:24px;padding:7px 6px;
+      box-shadow:0 18px 40px -22px rgba(18,20,28,.45), 0 2px 8px rgba(18,20,28,.05)}
+    .appnav2 a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;
+      color:#767e96;font-size:10.5px;font-weight:700;padding:6px 0;border-radius:16px}
+    .appnav2 a.on{color:#6d5efc;background:#f4f1ff}
+    .appnav2 svg{width:21px;height:21px}
+  }
+</style>
+<style id="hs-shell">
+:root{--hs-bg:#fbfbfd;--hs-ink:#1c2033;--hs-muted:#6b7189;--hs-line:#e9eaf3;--hs-accent:#5b6cff;
+  --hs-soft:#eceeff;--hs-shadow:0 10px 30px -12px rgba(60,70,140,.22)}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;color:var(--hs-ink);
+  background:#fbfbfd !important;
+  background-image:radial-gradient(60rem 30rem at 85% -10%,#eceeff 0,transparent 60%),
+    radial-gradient(50rem 28rem at -10% 0%,#dff6ec 0,transparent 55%) !important;
+  background-attachment:scroll !important;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom)) !important}
+.wrap{--hs-pad:20px;padding:0 var(--hs-pad) 26px !important;max-width:1000px !important;margin:0 auto}
+a{color:var(--hs-accent)}
+
+.hs-hdr{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+  margin:0 calc(-1 * var(--hs-pad)) 6px;padding:10px var(--hs-pad);
+  background:rgba(251,251,253,.92);backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.hs-hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;opacity:0;transition:opacity .25s;
+  background:linear-gradient(90deg,rgba(28,32,51,.08),rgba(28,32,51,.02))}
+body.scrolled .hs-hdr::after{opacity:1}
+body.scrolled .hs-hdr{box-shadow:0 8px 24px -22px rgba(30,35,80,.5)}
+.hs-brand{display:flex;align-items:center;margin-right:auto;line-height:0;flex:0 1 auto;min-width:0}
+.hs-brand img{height:46px;width:auto;max-width:100%;display:block;pointer-events:none;
+  user-select:none;-webkit-user-drag:none}
+
+.hs-hero{padding:22px 0 10px}
+.hs-hero h1{font-size:clamp(26px,4.2vw,36px);font-weight:800;letter-spacing:-1px;line-height:1.12;
+  margin:0;color:var(--hs-ink)}
+.hs-sub{margin-top:8px;color:var(--hs-muted);font-size:14.5px;font-weight:500;line-height:1.55;max-width:620px}
+
+.hs-foot{margin:44px 0 0;padding:26px 0 10px;border-top:1px solid rgba(28,32,51,.07);
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hs-fbrand{display:flex;align-items:center;line-height:0;text-decoration:none}
+.hs-fbrand img{height:30px;width:auto;display:block}
+.hs-flinks{display:flex;flex-wrap:wrap;gap:6px}
+.hs-flinks a{text-decoration:none;color:#565d79;font-size:12.5px;font-weight:700;padding:6px 12px;
+  border-radius:999px;border:1px solid transparent;transition:.15s}
+.hs-flinks a:hover{color:var(--hs-accent);border-color:#d9ddff;background:#f7f8ff}
+.hs-fnote{margin-left:auto;color:#8d93ad;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.hs-fnote i{width:6px;height:6px;border-radius:999px;background:#7fdcae;display:inline-block;
+  box-shadow:0 0 0 3px rgba(127,220,174,.22);font-style:normal}
+
+.card,.hero,.panel{background:#fff;border-color:var(--hs-line) !important;
+  box-shadow:0 10px 30px -18px rgba(60,70,140,.22) !important}
+
+@media (max-width:640px){
+  .wrap{--hs-pad:14px}
+  .hs-hdr{gap:8px;padding:8px 14px;margin:0 calc(-1 * var(--hs-pad,14px)) 4px}
+  .hs-brand img{height:34px}
+  .hs-hero{padding:16px 0 6px}
+  .hs-foot{flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px;padding-bottom:14px}
+  .hs-flinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .hs-flinks a{text-align:center;border-color:var(--hs-line);background:#fff;padding:8px 6px}
+  .hs-fnote{margin-left:0}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
+}
+@media (min-width:641px) and (max-width:1120px){
+}
+@media (max-width:400px){
+  .hs-brand img{height:28px}
+}
+@media (max-width:329px){
+  .hs-brand img{height:26px}
+}
+
+@media (min-height:760px){
+  body{display:flex;flex-direction:column;min-height:100vh}
+  .wrap{flex:1 1 auto;display:flex;flex-direction:column}
+  .hs-foot{margin-top:auto}
+}
+#out:empty{display:none}
+
+.hs-hero + *{margin-top:14px}
+.stats,.cards,.range{margin-bottom:22px}
+.sec h2,.panel h2,.card h2{letter-spacing:-.4px;font-weight:800;color:var(--hs-ink)}
+
+.hs-hdr{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:58px}
+.hs-brand{margin-right:auto;flex:none}
+.hs-brand img{height:46px;width:auto;max-width:100%}
+.hs-nav{display:none !important}
+@media (max-width:640px){
+  .hs-hdr{min-height:54px;padding:8px 14px}
+  .hs-brand img{height:36px}
+}
+@media (max-width:400px){
+  .hs-hdr{min-height:50px}
+  .hs-brand img{height:32px}
+}
+
+body{padding-top:0 !important}
+.wrap{padding-top:0 !important}
+.hs-hdr{top:0}
+
+body{padding-left:0 !important;padding-right:0 !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hs-hdr">
+  <a class="hs-brand" href="/" aria-label="HS Music home" draggable="false"><img src="/logo-lockup.png" alt="HS Music" draggable="false"></a>
+</header>
+  <section class="hs-hero">
+    <h1>Link downloader</h1>
+    <p class="hs-sub">Paste any media link, see the formats that really work, keep what you pick.</p>
+  </section>
+
+  <section class="hero">
+    <h2>Paste a link, pick a format</h2>
+    <p class="sub">Paste any media link (YouTube, Facebook, direct MP3/MP4, archive links). Hs Music reads the link,
+      tells you which formats it can really deliver, and downloads or stores the one you choose.</p>
+    <div class="box">
+      <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=…  or  https://…/song.mp3"
+             autocomplete="off" spellcheck="false" />
+      <button class="btn" id="go">Check link</button>
+      <button class="btn ghost" id="pickFile">Upload a file</button>
+      <input id="file" type="file" accept="audio/*,video/*" hidden />
+    </div>
+    <div class="chips" id="samples"></div>
+    <div class="hint">Tip: audio files (mp3, m4a, wav, flac, ogg) and video files (mp4, webm, mov) download directly and can be stored here.</div>
+  </section>
+
+  <div id="out"></div>
+
+  <section class="card">
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Paste the link</b><span>YouTube, Facebook, direct file links — anything.</span></div>
+      <div class="step"><div class="num">2</div><b>Pick the format</b><span>Only formats that can really be delivered are offered.</span></div>
+      <div class="step"><div class="num">3</div><b>Download or store</b><span>Save it to your device, or push it to the edge and stream it here.</span></div>
+      <div class="step"><div class="num">4</div><b>Or upload</b><span>Already have the file? Upload it — it stays in your library.</span></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let toastTimer;
+function toast(msg, bad) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (bad ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.className = "toast";
+  }, 3800);
+}
+const esc = (s) =>
+  String(s == null ? "" : s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+
+const SAMPLES = [
+  ["YouTube example", "https://youtu.be/NJAv_7lHUIU"],
+  [
+    "Direct MP3",
+    "https://archive.org/download/bollywood-mpk-1989-mere-rang-mein-rangne-waali_202301/Jo%20Tu%20Na%20Mila(PagalWorld.com.se).mp3",
+  ],
+  [
+    "Archive page",
+    "https://archive.org/details/bollywood-mpk-1989-mere-rang-mein-rangne-waali_202301",
+  ],
+];
+$("samples").innerHTML = SAMPLES.map(
+  ([label, url]) => `<button class="chip" data-url="${esc(url)}">${esc(label)}</button>`,
+).join("");
+$("samples").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-url]");
+  if (!b) return;
+  $("url").value = b.dataset.url;
+  check();
+});
+
+async function getJSON(url, opts) {
+  const r = await fetch(url, opts);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || d.error || "Request failed (" + r.status + ")");
+  return d;
+}
+
+async function check() {
+  const url = $("url").value.trim();
+  if (!url) {
+    toast("Paste a link first", true);
+    return;
+  }
+  $("go").disabled = true;
+  $("go").textContent = "Checking…";
+  $("out").innerHTML =
+    '<div class="card"><div class="skel"></div><div class="skel" style="margin-top:12px"></div></div>';
+  try {
+    const info = await getJSON("/api/link/inspect?url=" + encodeURIComponent(url));
+    if (info.platform === "youtube") await renderYouTube(url, info);
+    else renderDirect(info);
+  } catch (err) {
+    $("out").innerHTML =
+      `<div class="card"><div class="notice bad">${esc(err.message)}</div></div>`;
+    toast(err.message, true);
+  } finally {
+    $("go").disabled = false;
+    $("go").textContent = "Check link";
+  }
+}
+
+function pill(text, cls) {
+  return `<span class="pill ${cls || ""}">${esc(text)}</span>`;
+}
+
+function renderDirect(info) {
+  const thumb = info.kind === "video" || info.kind === "audio" ? "" : "";
+  const formats = [];
+  if (info.media) {
+    const ext = (info.url.split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [
+      ,
+      "file",
+    ])[1].toLowerCase();
+    formats.push({
+      id: "original",
+      label: `Original file · ${ext.toUpperCase()}`,
+      note: [info.content_type, info.size_human].filter(Boolean).join(" · "),
+      kind: info.kind || (info.content_type || "").split("/")[0] || "file",
+    });
+  }
+  $("out").innerHTML = `
+  <div class="card">
+    <div class="row">
+      <div class="thumb">${info.kind === "video" ? "▶" : "♪"}</div>
+      <div class="meta">
+        <h3>${esc(info.title || info.host || "Linked file")}</h3>
+        <div class="who">${esc(info.host)}</div>
+        <div class="kv">
+          ${pill(info.mode === "direct" ? "Direct file" : info.platform || "page", info.mode === "direct" ? "ok" : "warn")}
+          ${info.content_type ? pill(info.content_type) : ""}
+          ${info.size_human ? pill(info.size_human) : ""}
+          ${info.reachable ? pill("reachable", "ok") : pill("not reachable", "bad")}
+        </div>
+      </div>
+    </div>
+    <div class="notice ${info.media ? "ok" : ""}">${esc(info.message)}</div>
+    ${
+      formats.length
+        ? `<div class="formats">${formats
+            .map(
+              (f) => `
+      <div class="fmt sel">
+        <div>
+          <div class="lab">${esc(f.label)}</div>
+          <div class="note">${esc(f.note || "")}</div>
+        </div>
+        <div class="sp"></div>
+        <button class="btn sm" data-dl="${esc(info.url)}" data-name="${esc(info.title || "download")}">⬇ Download</button>
+        <button class="btn sm ghost" data-store="${esc(info.url)}" data-title="${esc(info.title || "")}">⇪ Store here</button>
+      </div>`,
+            )
+            .join("")}</div>`
+        : ""
+    }
+    ${
+      info.platform && info.platform !== "youtube"
+        ? `<details><summary>Why can’t this be downloaded here?</summary>
+      ${esc(info.message)}</details>`
+        : ""
+    }
+  </div>`;
+}
+
+async function renderYouTube(rawUrl, info) {
+  $("out").innerHTML =
+    '<div class="card"><div class="skel"></div><div class="skel" style="margin-top:12px"></div></div>';
+  let d;
+  try {
+    d = await getJSON("/api/link/youtube?url=" + encodeURIComponent(rawUrl));
+  } catch (err) {
+    $("out").innerHTML =
+      `<div class="card"><div class="notice bad">${esc(err.message)}</div></div>`;
+    return;
+  }
+  const v = d.video || {};
+  const direct = d.formats.filter((f) => f.kind !== "embed" && f.kind !== "broadcast");
+  const embedded = d.formats.filter((f) => f.kind === "embed" || f.kind === "broadcast");
+  $("out").innerHTML = `
+  <div class="card">
+    <div class="row">
+      <div class="thumb">${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="">` : "▶"}</div>
+      <div class="meta">
+        <h3>${esc(v.title || "YouTube video")}</h3>
+        <div class="who">${esc(v.channel || "YouTube")}${v.duration_human ? " · " + esc(v.duration_human) : ""}</div>
+        <div class="kv">
+          ${pill("YouTube")}
+          ${d.direct ? pill(direct.length + " direct formats", "ok") : pill("embed only", "warn")}
+          ${v.id ? pill(v.id) : ""}
+        </div>
+      </div>
+    </div>
+    <div class="notice ${d.direct ? "ok" : ""}">${esc(d.note)}</div>
+    <div class="formats">
+      ${direct
+        .map(
+          (f) => `
+        <div class="fmt">
+          <div>
+            <div class="lab">${esc(f.label)}</div>
+            <div class="note">${esc(f.note || "")} · ${esc(f.ext || "")}</div>
+          </div>
+          <div class="sp"></div>
+          <button class="btn sm" data-dl="${esc(f.url || "")}" data-name="${esc(v.title || "video")}" data-ext="${esc(f.ext || "")}">⬇ Download</button>
+          <button class="btn sm ghost" data-store="${esc(f.url || "")}" data-title="${esc(v.title || "")}" data-artist="${esc(v.channel || "")}">⇪ Store here</button>
+        </div>`,
+        )
+        .join("")}
+      ${embedded
+        .map(
+          (f) => `
+        <div class="fmt">
+          <div>
+            <div class="lab">${esc(f.label)}</div>
+            <div class="note">${esc(f.note || "")}</div>
+          </div>
+          <div class="sp"></div>
+          <button class="btn sm ghost" data-embed="${esc(f.embed_url || v.embed_url || "")}">▶ Play here</button>
+        </div>`,
+        )
+        .join("")}
+    </div>
+    <div id="embedBox"></div>
+    <details><summary>Why can’t YouTube files be pulled directly?</summary>
+      YouTube requires a signed-in browser session for every stream, so a server cannot fetch the file.
+      Hs Music can play the video embedded, and anything you upload or that comes from a direct link is stored here with no limits.</details>
+  </div>`;
+}
+
+$("out").addEventListener("click", async (e) => {
+  const dl = e.target.closest("[data-dl]");
+  const st = e.target.closest("[data-store]");
+  const em = e.target.closest("[data-embed]");
+
+  if (dl) {
+    const url = dl.dataset.dl;
+    if (!url) {
+      toast("No direct file for this format", true);
+      return;
+    }
+    const name = (dl.dataset.name || "download") + (dl.dataset.ext ? "." + dl.dataset.ext : "");
+    toast("Starting download…");
+    window.location.href =
+      "/api/link/download?url=" + encodeURIComponent(url) + "&name=" + encodeURIComponent(name);
+    return;
+  }
+
+  if (st) {
+    const url = st.dataset.store;
+    if (!url) {
+      toast("Nothing to store for this format", true);
+      return;
+    }
+    const old = st.textContent;
+    st.disabled = true;
+    st.textContent = "Storing…";
+    try {
+      const d = await getJSON("/api/store/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          src: url,
+          title: st.dataset.title || "Linked track",
+          artist: st.dataset.artist || "Linked",
+          provider: "link",
+        }),
+      });
+      st.textContent = "✓ Stored";
+      toast(`Stored · ${(d.size / 1048576).toFixed(1)} MB · plays from the edge`);
+      renderStored(d, st.dataset.title || "Linked track");
+    } catch (err) {
+      st.textContent = old;
+      st.disabled = false;
+      toast(err.message, true);
+    }
+    return;
+  }
+
+  if (em) {
+    $("embedBox").innerHTML = `<div class="iframe-wrap"><iframe src="${esc(em.dataset.embed)}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe></div>`;
+    em.closest(".fmt").classList.add("sel");
+  }
+});
+
+function renderStored(d, title) {
+  $("out").insertAdjacentHTML(
+    "afterbegin",
+    `
+    <div class="card">
+      <div class="row">
+        <div class="thumb">♪</div>
+        <div class="meta">
+          <h3>${esc(title)}</h3>
+          <div class="who">Stored on the edge · ${(d.size / 1048576).toFixed(1)} MB</div>
+        </div>
+      </div>
+      <audio controls src="${esc(d.play_url)}" style="width:100%;margin-top:14px"></audio>
+      <div class="kv"><a class="btn sm" href="${esc(d.play_url)}" download>⬇ Save a copy</a></div>
+    </div>`,
+  );
+}
+
+$("pickFile").onclick = () => $("file").click();
+$("file").onchange = () => {
+  if ($("file").files[0]) uploadFile($("file").files[0]);
+};
+
+async function uploadFile(file) {
+  if (file.size > 20 * 1024 * 1024) {
+    toast("20 MB limit — please pick a smaller file", true);
+    return;
+  }
+  $("out").innerHTML = '<div class="card"><div class="skel"></div></div>';
+  toast(`Uploading ${file.name}…`);
+  const b64 = await new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(String(fr.result).split(",")[1]);
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+  try {
+    const d = await getJSON("/api/store/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        base64: b64,
+        title: file.name.replace(/\.[a-z0-9]+$/i, ""),
+        artist: "Uploaded",
+        provider: "upload",
+        type: file.type || "audio/mpeg",
+      }),
+    });
+    $("out").innerHTML = "";
+    renderStored(d, file.name);
+    toast("Uploaded and stored on the edge");
+  } catch (err) {
+    $("out").innerHTML =
+      `<div class="card"><div class="notice bad">${esc(err.message)}</div></div>`;
+    toast(err.message, true);
+  }
+}
+
+const hero = document.querySelector(".hero");
+hero.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  hero.classList.add("hot");
+});
+hero.addEventListener("dragleave", () => hero.classList.remove("hot"));
+hero.addEventListener("drop", (e) => {
+  e.preventDefault();
+  hero.classList.remove("hot");
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) uploadFile(f);
+});
+
+$("go").onclick = check;
+$("url").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") check();
+});
+
+const pre = new URLSearchParams(location.search).get("url");
+if (pre) {
+  $("url").value = pre;
+  check();
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
+
+  <footer class="hs-foot">
+    <a class="hs-fbrand" href="/" aria-label="HS Music home"><img src="/logo-lockup.png" alt="HS Music" draggable="false"></a>
+    <nav class="hs-flinks" aria-label="Footer">
+    <a href="/">Search</a>    <a href="/library">Library</a>    <a href="/tracking">Analytics</a>    <a href="/link">Link</a>    <a href="/dl">Check</a>    <a href="/docs">API</a>
+    </nav>
+    <div class="hs-fnote"><i></i>All catalogues online · © 2026 HS Music</div>
+  </footer>
+</div>
+<nav class="appnav2" aria-label="Main">
+  <a href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    Search
+  </a>
+  <a href="/library">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5v14M9 5v14M14 5l6 14"/></svg>
+    Library
+  </a>
+  <a href="/link" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+    Link
+  </a>
+  <a href="/tracking">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
+    Stats
+  </a>
+  <a href="/dl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l4-4m-4 4l-4-4"/><path d="M5 19h14"/></svg>
+    Check
+  </a>
+</nav>
+
+<script>
+addEventListener(
+  "scroll",
+  function () {
+    document.body.classList.toggle("scrolled", scrollY > 8);
+  },
+  { passive: true },
+);
+</script>
+</body>
+</html>
+<!-- Create By https://t.me/TechMethod -->
+<!-- Telegram: @TribhujBhai -->

@@ -1,0 +1,49 @@
+{
+  "name": "Hs Music",
+  "short_name": "Hs Music",
+  "description": "Search and stream full-length songs from five catalogues.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbfbfd",
+  "theme_color": "#6d5efc",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Library",
+      "url": "/library"
+    },
+    {
+      "name": "Link downloader",
+      "url": "/link"
+    },
+    {
+      "name": "Download check",
+      "url": "/dl"
+    }
+  ]
+}

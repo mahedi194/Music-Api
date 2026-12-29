@@ -1,0 +1,456 @@
+<!-- Create By https://t.me/TechMethod -->
+<!-- Telegram: @TribhujBhai -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%236d5efc%27/%3E%3Cstop offset=%271%27 stop-color=%27%2314b8a6%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2717%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Segoe UI,Arial%27 font-size=%2725%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EHS%3C/text%3E%3C/svg%3E" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fbfbfd" />
+<title>Analytics — HS Music</title>
+<style>
+  :root{
+    --bg:#fbfbfd; --card:#ffffff; --line:#e9eaf3; --line-2:#f2f3fa;
+    --ink:#12141c; --ink-2:#3d4358; --muted:#767e96; --muted-2:#9aa1b9;
+    --brand:#6d5efc; --teal:#12b3a6; --rose:#f2658b; --amber:#f0a63c;
+    --grad:linear-gradient(135deg,#6d5efc 0%,#7c6cff 45%,#12b3a6 130%);
+    --shadow-sm:0 1px 2px rgba(18,20,28,.04), 0 6px 16px -8px rgba(18,20,28,.10);
+    --shadow-md:0 2px 6px rgba(18,20,28,.05), 0 18px 40px -24px rgba(18,20,28,.22);
+    --r:20px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100%;font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);
+    background-image:radial-gradient(1100px 600px at 5% -14%,#eae7ff 0%,rgba(234,231,255,0) 62%),
+      radial-gradient(900px 560px at 98% -8%,#dff6f2 0%,rgba(223,246,242,0) 60%);
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;padding:26px 20px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .brand h1{font-size:21px;margin:0;letter-spacing:-.4px;font-weight:800}
+  .nav{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+  .nav a,.nav button{color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600;border:1px solid var(--line);
+    padding:10px 16px;border-radius:999px;background:#fff;cursor:pointer;font-family:inherit;
+    box-shadow:var(--shadow-sm);transition:.18s}
+  .nav a:hover,.nav button:hover{color:var(--brand);border-color:#d7d2ff;transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+  .range{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  .range button{font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);cursor:pointer;font-family:inherit;box-shadow:0 1px 2px rgba(18,20,28,.03);transition:.16s}
+  .range button:hover{border-color:#d7d2ff;color:var(--brand)}
+  .range button.on{background:var(--grad);color:#fff;border-color:transparent;
+    box-shadow:0 12px 24px -16px rgba(109,94,252,.9)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:13px;margin-bottom:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
+    box-shadow:var(--shadow-sm);transition:.2s}
+  .card:hover{border-color:#e0dcff;box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .card .k{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted-2);font-weight:800;
+    display:flex;align-items:center;gap:7px}
+  .card .v{font-size:27px;font-weight:800;margin-top:9px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+  .card .v small{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:3px}
+
+  .sec{display:flex;align-items:center;gap:12px;margin:24px 0 13px}
+  .sec h2{font-size:16.5px;margin:0;letter-spacing:-.3px;font-weight:800}
+  .sec .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow-sm)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:middle}
+  th{color:var(--muted-2);font-size:10.5px;text-transform:uppercase;letter-spacing:.9px;font-weight:800}
+  tr:last-child td{border-bottom:0}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--brand);font-weight:800}
+  .bar{height:7px;border-radius:99px;background:var(--grad);min-width:6px}
+  .chart{display:flex;align-items:flex-end;gap:9px;height:140px;padding-top:10px}
+  .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;align-items:center;min-width:0}
+  .chart .barA{width:72%;background:linear-gradient(180deg,#6d5efc,#9d92ff);border-radius:6px 6px 2px 2px;min-height:2px}
+  .chart .barV{width:72%;background:linear-gradient(180deg,#f2658b,#ffa9c1);border-radius:6px 6px 2px 2px;min-height:2px}
+  .chart .lbl{font-size:10px;color:var(--muted-2);margin-top:6px;white-space:nowrap;font-weight:600}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap;font-weight:600}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+  .tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f6f7fc;
+    border:1px solid #e8eaf4;color:#5b6280;white-space:nowrap;text-transform:capitalize}
+  .tag.audio{background:#f0edff;color:#5b4bd6;border-color:#ddd6ff}
+  .tag.video{background:#fdeef3;color:#c2375e;border-color:#f9d6e1}
+  .tag.query{background:#e9f8f5;color:#0d8577;border-color:#c9ece5}
+  .live{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block;
+    box-shadow:0 0 0 0 rgba(18,179,166,.5);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,179,166,.45)}70%{box-shadow:0 0 0 9px rgba(18,179,166,0)}100%{box-shadow:0 0 0 0 rgba(18,179,166,0)}}
+  .empty{color:var(--muted);font-size:13.5px;padding:22px 6px;text-align:center;line-height:1.8;font-weight:500}
+  .foot{color:var(--muted-2);font-size:12px;margin-top:24px;line-height:2;text-align:center;font-weight:500}
+  code{background:#f4f5fb;padding:3px 8px;border-radius:7px;color:#5b6280;font-size:11.5px;border:1px solid var(--line-2)}
+  @media(max-width:840px){.split{grid-template-columns:1fr}.wrap{padding:0}.brand h1{font-size:19px}}
+  @media(max-width:760px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}
+    .card-stat,.cards > *{padding:13px 14px}
+    .chart{height:120px;gap:5px;overflow:hidden}
+    .chart .lbl{font-size:9px}
+    .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .panel{overflow:hidden}
+    .panel table{width:100%;table-layout:fixed}
+    .panel th,.panel td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 8px !important}
+    .panel th:nth-child(1),.panel td:nth-child(1){width:58%}
+    .sec{overflow:hidden}
+    .split{gap:12px}
+  }
+
+  @media (max-width:760px){
+    .brand h1{font-size:15px;white-space:nowrap}
+    header nav,.nav{flex:1 1 100% !important;order:3;display:flex !important;flex-wrap:nowrap !important;
+      gap:7px;overflow-x:auto;margin-left:0 !important;padding:2px 0 4px;scrollbar-width:none}
+    header nav::-webkit-scrollbar{display:none}
+    header nav a,.nav a{flex:0 0 auto;font-size:12px;padding:7px 12px}
+  }
+  @media (max-width:760px){
+    header nav,.nav{flex:0 1 auto;overflow-x:auto;gap:6px;padding:0;margin-left:0 !important}
+    header nav a,.nav a{flex:0 0 auto;font-size:11.5px;padding:6px 10px}
+    header nav::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none}
+  }
+</style>
+
+<style id="hs-appnav">
+  @media (max-width:760px){
+  }
+
+  header nav,.nav{margin-left:0 !important}
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:-.4px;margin:0;color:var(--ink,#12141c)}
+  @media (max-width:760px){
+    header nav{flex:1 1 100%;order:3;display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+    header nav a{flex:0 0 auto;font-size:12px;padding:7px 12px}
+  }
+
+  @media (max-width:760px){
+    body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
+    .wrap{max-width:100% !important}
+    input,select,textarea{font-size:16px !important}
+    table{font-size:12.5px !important}
+    .card{border-radius:16px !important}
+  }
+  .appnav2{display:none}
+  @media (max-width:760px){
+    .appnav2{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:14px;right:14px;z-index:60;
+      bottom:calc(14px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.94);backdrop-filter:blur(24px) saturate(1.6);
+      border:1px solid rgba(18,20,28,.07);border-radius:24px;padding:7px 6px;
+      box-shadow:0 18px 40px -22px rgba(18,20,28,.45), 0 2px 8px rgba(18,20,28,.05)}
+    .appnav2 a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;
+      color:#767e96;font-size:10.5px;font-weight:700;padding:6px 0;border-radius:16px}
+    .appnav2 a.on{color:#6d5efc;background:#f4f1ff}
+    .appnav2 svg{width:21px;height:21px}
+  }
+</style>
+<style id="hs-shell">
+:root{--hs-bg:#fbfbfd;--hs-ink:#1c2033;--hs-muted:#6b7189;--hs-line:#e9eaf3;--hs-accent:#5b6cff;
+  --hs-soft:#eceeff;--hs-shadow:0 10px 30px -12px rgba(60,70,140,.22)}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif !important;color:var(--hs-ink);
+  background:#fbfbfd !important;
+  background-image:radial-gradient(60rem 30rem at 85% -10%,#eceeff 0,transparent 60%),
+    radial-gradient(50rem 28rem at -10% 0%,#dff6ec 0,transparent 55%) !important;
+  background-attachment:scroll !important;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom)) !important}
+.wrap{--hs-pad:20px;padding:0 var(--hs-pad) 26px !important;max-width:1080px !important;margin:0 auto;width:100%}
+a{color:var(--hs-accent)}
+
+.hs-hdr{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+  margin:0 calc(-1 * var(--hs-pad)) 6px;padding:10px var(--hs-pad);
+  background:rgba(251,251,253,.92);backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.hs-hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;opacity:0;transition:opacity .25s;
+  background:linear-gradient(90deg,rgba(28,32,51,.08),rgba(28,32,51,.02))}
+body.scrolled .hs-hdr::after{opacity:1}
+body.scrolled .hs-hdr{box-shadow:0 8px 24px -22px rgba(30,35,80,.5)}
+.hs-brand{display:flex;align-items:center;margin-right:auto;line-height:0;flex:0 1 auto;min-width:0}
+.hs-brand img{height:46px;width:auto;max-width:100%;display:block;pointer-events:none;
+  user-select:none;-webkit-user-drag:none}
+
+.hs-hero{padding:22px 0 10px}
+.hs-hero h1{font-size:clamp(26px,4.2vw,36px);font-weight:800;letter-spacing:-1px;line-height:1.12;
+  margin:0;color:var(--hs-ink)}
+.hs-sub{margin-top:8px;color:var(--hs-muted);font-size:14.5px;font-weight:500;line-height:1.55;max-width:620px}
+
+.hs-foot{margin:44px 0 0;padding:26px 0 10px;border-top:1px solid rgba(28,32,51,.07);
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hs-fbrand{display:flex;align-items:center;line-height:0;text-decoration:none}
+.hs-fbrand img{height:30px;width:auto;display:block}
+.hs-flinks{display:flex;flex-wrap:wrap;gap:6px}
+.hs-flinks a{text-decoration:none;color:#565d79;font-size:12.5px;font-weight:700;padding:6px 12px;
+  border-radius:999px;border:1px solid transparent;transition:.15s}
+.hs-flinks a:hover{color:var(--hs-accent);border-color:#d9ddff;background:#f7f8ff}
+.hs-fnote{margin-left:auto;color:#8d93ad;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.hs-fnote i{width:6px;height:6px;border-radius:999px;background:#7fdcae;display:inline-block;
+  box-shadow:0 0 0 3px rgba(127,220,174,.22);font-style:normal}
+
+.card,.hero,.panel{background:#fff;border-color:var(--hs-line) !important;
+  box-shadow:0 10px 30px -18px rgba(60,70,140,.22) !important}
+
+@media (max-width:640px){
+  .wrap{--hs-pad:14px}
+  .hs-hdr{gap:8px;padding:8px 14px;margin:0 calc(-1 * var(--hs-pad,14px)) 4px}
+  .hs-brand img{height:34px}
+  .hs-hero{padding:16px 0 6px}
+  .hs-foot{flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px;padding-bottom:14px}
+  .hs-flinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .hs-flinks a{text-align:center;border-color:var(--hs-line);background:#fff;padding:8px 6px}
+  .hs-fnote{margin-left:0}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
+}
+@media (min-width:641px) and (max-width:1120px){
+}
+@media (max-width:400px){
+  .hs-brand img{height:28px}
+}
+@media (max-width:329px){
+  .hs-brand img{height:26px}
+}
+
+@media (min-height:760px){
+  body{display:flex;flex-direction:column;min-height:100vh}
+  .wrap{flex:1 1 auto;display:flex;flex-direction:column}
+  .hs-foot{margin-top:auto}
+}
+#out:empty{display:none}
+.hs-refresh{margin-top:12px;border:1.5px solid var(--hs-line);background:#fff;color:#454b66;
+  font:inherit;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+.hs-refresh:hover{color:var(--hs-accent);border-color:#c9ceff}
+
+.hs-hero + *{margin-top:14px}
+.stats,.cards,.range{margin-bottom:22px}
+.sec h2,.panel h2,.card h2{letter-spacing:-.4px;font-weight:800;color:var(--hs-ink)}
+
+.hs-hdr{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:58px}
+.hs-brand{margin-right:auto;flex:none}
+.hs-brand img{height:46px;width:auto;max-width:100%}
+.hs-nav{display:none !important}
+@media (max-width:640px){
+  .hs-hdr{min-height:54px;padding:8px 14px}
+  .hs-brand img{height:36px}
+}
+@media (max-width:400px){
+  .hs-hdr{min-height:50px}
+  .hs-brand img{height:32px}
+}
+
+body{padding-top:0 !important}
+.wrap{padding-top:0 !important}
+.hs-hdr{top:0}
+
+.wrap{margin:0 auto !important;width:100% !important}
+@media (max-width:640px){ .wrap{--hs-pad:14px} }
+
+body{padding-left:0 !important;padding-right:0 !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hs-hdr">
+  <a class="hs-brand" href="/" aria-label="HS Music home" draggable="false"><img src="/logo-lockup.png" alt="HS Music" draggable="false"></a>
+</header>
+  <section class="hs-hero">
+    <h1>Analytics</h1>
+    <p class="hs-sub">Every play, download and search, counted in one place.</p>
+    <button class="hs-refresh" id="refresh" type="button">↻ Refresh</button>
+  </section>
+
+  <div class="range" id="range">
+    <button data-d="1">Today</button>
+    <button data-d="7" class="on">Last 7 days</button>
+    <button data-d="30">Last 30 days</button>
+    <button data-d="90">Last 90 days</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="sec"><h2>Daily activity</h2><span class="line"></span></div>
+  <div class="panel">
+    <div class="chart" id="chart"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#6d5efc"></span>Tracks played</span>
+      <span><span class="dot" style="background:#f2658b"></span>Videos watched</span>
+      <span style="margin-left:auto" id="chartSum"></span>
+    </div>
+  </div>
+
+  <div class="split" style="margin-top:15px">
+    <div class="panel"><div class="sec" style="margin:0 0 10px"><h2>Top tracks</h2></div><div id="topAudio"></div></div>
+    <div class="panel"><div class="sec" style="margin:0 0 10px"><h2>Top videos</h2></div><div id="topVideo"></div></div>
+  </div>
+
+  <div class="split" style="margin-top:15px">
+    <div class="panel"><div class="sec" style="margin:0 0 10px"><h2>Top searches</h2></div><div id="topQuery"></div></div>
+    <div class="panel">
+      <div class="sec" style="margin:0 0 10px"><h2>Live feed</h2><span style="margin-left:auto" class="live"></span></div>
+      <div id="recent" style="max-height:330px;overflow:auto"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+const num = (n) => new Intl.NumberFormat("en-US").format(Number(n) || 0);
+const fmtTime = (ms) =>
+  new Date(ms).toLocaleString("en-US", {
+    hour12: false,
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+let days = 7;
+
+function table(rows, headLabel, emptyText) {
+  if (!rows || !rows.length) return `<div class="empty">${emptyText || "No data yet."}</div>`;
+  const max = Math.max(...rows.map((r) => Number(r.count) || 0), 1);
+  return `<table>
+    <tr><th>#</th><th>${headLabel}</th><th style="width:30%"></th><th style="text-align:right">Plays</th></tr>
+    ${rows
+      .map(
+        (r, i) => `
+      <tr>
+        <td style="color:var(--muted-2);font-weight:700">${i + 1}</td>
+        <td>
+          <div style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700"
+               title="${esc(r.title || r.q || r.id)}">${esc(r.title || r.q || r.id || "—")}</div>
+          ${r.artist ? `<div style="color:var(--muted);font-size:12px;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.artist)}</div>` : ""}
+        </td>
+        <td><div class="bar" style="width:${Math.max(6, Math.round((Number(r.count) / max) * 100))}%"></div></td>
+        <td class="n">${num(r.count)}</td>
+      </tr>`,
+      )
+      .join("")}
+  </table>`;
+}
+
+function renderChart(timeline) {
+  if (!timeline || !timeline.length)
+    return '<div class="empty">No activity in this period yet.</div>';
+  const max = Math.max(...timeline.map((d) => Math.max(d.audio, d.video, 1)), 1);
+  return timeline
+    .map(
+      (d) => `
+    <div class="col" title="${d.date}: ${d.audio} tracks · ${d.video} videos · ${d.searches} searches">
+      <div class="barV" style="height:${Math.round((d.video / max) * 100)}px"></div>
+      <div class="barA" style="height:${Math.round((d.audio / max) * 100)}px"></div>
+      <div class="lbl">${d.date.slice(5)}</div>
+    </div>`,
+    )
+    .join("");
+}
+
+async function load() {
+  try {
+    const d = await (await fetch(`/api/tracking?days=${days}`)).json();
+    const t = d.totals || {};
+    const cards = [
+      ["Audio plays", t.audio_plays],
+      ["Video views", t.video_views],
+      ["Searches", t.searches],
+      ["Completed", t.completed],
+      ["Total events", t.events],
+    ];
+    $("cards").innerHTML = cards
+      .map(
+        ([k, v]) =>
+          `<div class="card"><div class="k">${k}</div><div class="v">${num(v)}<small>times</small></div></div>`,
+      )
+      .join("");
+
+    $("chart").innerHTML = renderChart(d.timeline);
+    const sum = (d.timeline || []).reduce(
+      (a, x) => ({ a: a.a + x.audio, v: a.v + x.video, s: a.s + x.searches }),
+      { a: 0, v: 0, s: 0 },
+    );
+    $("chartSum").textContent =
+      `${num(sum.a)} tracks · ${num(sum.v)} videos · ${num(sum.s)} searches`;
+
+    $("topAudio").innerHTML = table(d.top_audio, "Track", "No tracks played yet.");
+    $("topVideo").innerHTML = table(d.top_video, "Video", "No videos watched yet.");
+    $("topQuery").innerHTML = table(d.top_queries, "Search", "No searches yet.");
+
+    const rec = d.recent || [];
+    $("recent").innerHTML = rec.length
+      ? `<table>
+      <tr><th>Time</th><th>Event</th><th>Item</th></tr>
+      ${rec
+        .map(
+          (r) => `<tr>
+        <td style="color:var(--muted-2);white-space:nowrap;font-size:12px;font-weight:600">${esc(fmtTime(r.created_at))}</td>
+        <td><span class="tag ${esc(r.item_type || "")}">${esc(r.kind)}${r.item_type ? " · " + esc(r.item_type) : ""}</span></td>
+        <td><div style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600"
+          title="${esc(r.title || r.query || "")}">${esc(r.title || r.query || "—")}</div>
+          ${r.artist ? `<div style="color:var(--muted);font-size:11.5px">${esc(r.artist)}</div>` : ""}</td>
+      </tr>`,
+        )
+        .join("")}
+    </table>`
+      : '<div class="empty">No events yet — play a song to see it here.</div>';
+  } catch (e) {
+    $("cards").innerHTML = `<div class="empty">Could not load analytics: ${esc(e.message)}</div>`;
+  }
+}
+
+$("range").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-d]");
+  if (!b) return;
+  days = Number(b.dataset.d);
+  [...$("range").children].forEach((x) => x.classList.toggle("on", x === b));
+  load();
+});
+$("refresh").onclick = load;
+load();
+setInterval(load, 30000);
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
+
+  <footer class="hs-foot">
+    <a class="hs-fbrand" href="/" aria-label="HS Music home"><img src="/logo-lockup.png" alt="HS Music" draggable="false"></a>
+    <nav class="hs-flinks" aria-label="Footer">
+    <a href="/">Search</a>    <a href="/library">Library</a>    <a href="/tracking">Analytics</a>    <a href="/link">Link</a>    <a href="/dl">Check</a>    <a href="/docs">API</a>
+    </nav>
+    <div class="hs-fnote"><i></i>All catalogues online · © 2026 HS Music</div>
+  </footer>
+</div>
+<nav class="appnav2" aria-label="Main">
+  <a href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    Search
+  </a>
+  <a href="/library">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5v14M9 5v14M14 5l6 14"/></svg>
+    Library
+  </a>
+  <a href="/link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+    Link
+  </a>
+  <a href="/tracking" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
+    Stats
+  </a>
+  <a href="/dl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l4-4m-4 4l-4-4"/><path d="M5 19h14"/></svg>
+    Check
+  </a>
+</nav>
+
+<script>
+addEventListener(
+  "scroll",
+  function () {
+    document.body.classList.toggle("scrolled", scrollY > 8);
+  },
+  { passive: true },
+);
+</script>
+</body>
+</html>
+<!-- Create By https://t.me/TechMethod -->
+<!-- Telegram: @TribhujBhai -->
